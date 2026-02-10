@@ -23,6 +23,7 @@ import DailyProgressCard from './components/DailyProgressCard';
 import { GoogleGenAI } from "@google/genai";
 import { translateText } from './services/translationService';
 import { memoryBank } from './services/MemoryBank';
+import { Analytics } from '@vercel/analytics/react';
 
 const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -182,7 +183,8 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen text-slate-100 flex relative bg-[#020617] overflow-hidden">
+    <>
+      <div className="min-h-screen text-slate-100 flex relative bg-[#020617] overflow-hidden">
       {/* PERSISTENT SIDEBAR - MOBILE DRAWER & DESKTOP FIXED */}
       <aside className={`fixed inset-y-0 left-0 z-[60] w-72 bg-[#09090b] border-r border-white/5 transform transition-transform duration-500 ease-in-out lg:translate-x-0 lg:static lg:block ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="h-full flex flex-col p-6">
@@ -312,6 +314,8 @@ const App: React.FC = () => {
         </div>
       </main>
     </div>
+      <Analytics />
+    </>
   );
 };
 
