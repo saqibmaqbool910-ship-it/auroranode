@@ -1,0 +1,7 @@
+{
+  "name": "LinguaPulse AI",
+  "description": "Hyper-fast conversational language learning. Master fluency with Lin, your real-time linguistic partner powered by Gemini 2.5 Flash.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
